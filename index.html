@@ -1,5 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Operating Model · APAC Region · Horizon 1</title>
+  <style>
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --bg-app:       #090b10;
+      --bg-sidebar:   #0d1018;
+      --bg-card:      #121620;
+      --bg-hover:     #171c2a;
+      --bg-active:    #1e2538;
+      --border:       rgba(255,255,255,0.06);
+      --border-strong:rgba(255,255,255,0.1);
+      --text-primary: #e4e8f5;
+      --text-secondary:#8a93a8;
+      --text-muted:   #4c5468;
 
+      --accent-blue:       #4a9eff;
+      --accent-blue-dim:   rgba(74,158,255,0.12);
+      --accent-green:      #34d399;
+      --accent-green-dim:  rgba(52,211,153,0.12);
+      --accent-amber:      #fbbf24;
+      --accent-amber-dim:  rgba(251,191,36,0.12);
+      --accent-red:        #f87171;
+      --accent-red-dim:    rgba(248,113,113,0.12);
+      --accent-purple:     #a78bfa;
+      --accent-purple-dim: rgba(167,139,250,0.12);
+      --accent-cyan:       #22d3ee;
+      --accent-cyan-dim:   rgba(34,211,238,0.12);
+
+      --sidebar-width: 268px;
+      --topbar-height: 56px;
+      --radius:    10px;
+      --radius-sm:  6px;
+      --transition: 0.15s ease;
+    }
+
+    /* ===== BASE ===== */
+    html, body { height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-primary);
+      font-size: 14px;
+      line-height: 1.6;
+      display: flex;
+      overflow: hidden;
+      background-image:
+        radial-gradient(ellipse at 15% 60%, rgba(74,158,255,0.04) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 15%, rgba(167,139,250,0.04) 0%, transparent 55%);
+    }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.18); }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar {
+      width: var(--sidebar-width);
+      min-width: var(--sidebar-width);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      z-index: 100;
+      overflow-y: auto;
+      transition: transform 0.25s ease;
+    }
+    .sidebar-header {
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-brand {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 10px;
+    }
+    .brand-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, rgba(74,158,255,0.15), rgba(167,139,250,0.15));
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; color: var(--accent-purple); flex-shrink: 0;
+    }
+    .brand-text h1 {
+      font-size: 13px; font-weight: 700; color: var(--text-primary);
+      letter-spacing: 0.01em; line-height: 1.3;
+    }
+    .brand-text span {
+      font-size: 11px; color: var(--text-muted); font-weight: 500;
+      letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .sidebar-subtitle {
+      font-size: 11.5px; color: var(--text-secondary);
+      padding: 8px 10px;
+      background: rgba(255,255,255,0.03);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      line-height: 1.4;
+    }
+    .sidebar-nav { padding: 10px 12px; flex: 1; overflow-y: auto; }
+    .nav-section-label {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-muted);
+      padding: 12px 8px 5px; user-select: none;
+    }
+    .nav-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 10px; border-radius: var(--radius-sm);
+      cursor: pointer; font-size: 13px; font-weight: 500;
+      color: var(--text-secondary); transition: all var(--transition);
+      margin-bottom: 1px; position: relative;
+    }
+    .nav-item:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .nav-item.active { background: var(--bg-active); color: var(--text-primary); }
+    .nav-item.active::before {
+      content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+      width: 3px; height: 60%;
+      background: linear-gradient(180deg, var(--accent-blue), var(--accent-cyan));
+      border-radius: 0 2px 2px 0;
+    }
+    .nav-icon { font-size: 14px; width: 18px; text-align: center; flex-shrink: 0; }
+    .nav-badge {
+      margin-left: auto; font-size: 10px; font-weight: 700;
+      padding: 1px 6px; border-radius: 20px; line-height: 1.6;
+    }
+    .badge-blue   { background: var(--accent-blue-dim);  color: var(--accent-blue);  }
+    .badge-green  { background: var(--accent-green-dim); color: var(--accent-green); }
+    .badge-amber  { background: var(--accent-amber-dim); color: var(--accent-amber); }
+
+    /* SIDEBAR FOOTER */
+    .sidebar-footer { padding: 16px 20px; border-top: 1px solid var(--border); }
+    .week-indicator { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+    .week-num { font-size: 28px; font-weight: 900; color: var(--accent-blue); line-height: 1; }
+    .week-label {
+      font-size: 11px; color: var(--text-muted); font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .week-progress {
+      height: 4px; background: rgba(255,255,255,0.06);
+      border-radius: 2px; overflow: hidden;
+    }
+    .week-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+      border-radius: 2px; transition: width 0.6s ease;
+    }
+
+    /* ===== MAIN ===== */
+    .main {
+      flex: 1; display: flex; flex-direction: column;
+      margin-left: var(--sidebar-width); height: 100vh; overflow: hidden;
+    }
+    .topbar {
+      height: var(--topbar-height); display: flex; align-items: center; gap: 16px;
+      padding: 0 24px; border-bottom: 1px solid var(--border);
+      background: var(--bg-sidebar); flex-shrink: 0; z-index: 50;
+    }
+    .mobile-toggle {
+      display: none; background: none; border: 1px solid var(--border);
+      color: var(--text-secondary); width: 32px; height: 32px;
+      border-radius: var(--radius-sm); cursor: pointer; font-size: 16px;
+      align-items: center; justify-content: center;
+    }
+    .topbar-title { font-size: 16px; font-weight: 700; color: var(--text-primary); flex: 1; }
+    .topbar-actions { display: flex; gap: 8px; }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px; border-radius: var(--radius-sm);
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: all var(--transition); border: 1px solid transparent;
+      white-space: nowrap; line-height: 1; font-family: inherit;
+    }
+    .btn-ghost {
+      background: transparent; border-color: var(--border-strong); color: var(--text-secondary);
+    }
+    .btn-ghost:hover { background: var(--bg-hover); color: var(--text-primary); border-color: rgba(255,255,255,0.15); }
+    .btn-primary { background: linear-gradient(135deg, #4a9eff, #6b8afe); color: white; border: none; }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #5aabff, #7b9afe);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(74,158,255,0.25);
+    }
+
+    /* ===== CONTENT ===== */
+    .content { flex: 1; overflow-y: auto; padding: 24px; background: var(--bg-app); }
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ===== SECTION HEADER ===== */
+    .section-header { margin-bottom: 24px; }
+    .section-header h2 {
+      font-size: 22px; font-weight: 800; color: var(--text-primary);
+      margin-bottom: 6px; letter-spacing: -0.02em;
+    }
+    .section-header p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; max-width: 680px; }
+
+    /* ===== CALLOUT ===== */
+    .callout {
+      background: linear-gradient(135deg, rgba(74,158,255,0.05), rgba(167,139,250,0.05));
+      border: 1px solid rgba(74,158,255,0.2);
+      border-left: 3px solid var(--accent-blue);
+      border-radius: var(--radius); padding: 20px 24px; margin-bottom: 24px;
+    }
+    .callout-quote { font-size: 15px; font-style: italic; color: var(--text-primary); line-height: 1.7; margin-bottom: 10px; }
+    .callout-attr { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+
+    /* ===== AMNESTY BANNER ===== */
+    .amnesty-banner {
+      display: flex; align-items: center; gap: 16px;
+      background: linear-gradient(135deg, rgba(167,139,250,0.07), rgba(74,158,255,0.07));
+      border: 1px solid rgba(167,139,250,0.2);
+      border-radius: var(--radius); padding: 20px 24px; margin-bottom: 24px;
+    }
+    .amnesty-icon { font-size: 32px; flex-shrink: 0; }
+    .amnesty-text { flex: 1; }
+    .amnesty-text h3 { font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+    .amnesty-text p  { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+    .amnesty-days { text-align: center; flex-shrink: 0; }
+    .days-num { font-size: 36px; font-weight: 900; color: var(--accent-purple); line-height: 1; }
+    .days-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; margin-top: 2px; }
+
+    /* ===== GRIDS ===== */
+    .grid-2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+
+    /* ===== STAT CARDS ===== */
+    .stat-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; transition: all var(--transition);
+    }
+    .stat-card:hover {
+      background: var(--bg-hover); border-color: var(--border-strong);
+      transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+    .stat-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; margin-bottom: 14px;
+    }
+    .stat-value { font-size: 28px; font-weight: 900; line-height: 1; margin-bottom: 4px; letter-spacing: -0.02em; }
+    .stat-label { font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-change { font-size: 11px; font-weight: 600; margin-top: 6px; }
+    .change-up   { color: var(--accent-green); }
+    .change-down { color: var(--accent-red); }
+
+    /* ===== WAVE CARDS ===== */
+    .wave-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; transition: all var(--transition);
+    }
+    .wave-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+    .wave-1 { border-top: 2px solid var(--accent-green); }
+    .wave-2 { border-top: 2px solid var(--accent-blue); }
+    .wave-3 { border-top: 2px solid var(--text-muted); }
+    .wave-badge { font-size: 11px; font-weight: 700; margin-bottom: 10px; color: var(--text-muted); }
+    .wave-1 .wave-badge { color: var(--accent-green); }
+    .wave-2 .wave-badge { color: var(--accent-blue); }
+    .wave-badge.pulse { animation: pulseBadge 2s ease-in-out infinite; }
+    @keyframes pulseBadge {
+      0%,100% { opacity: 1; } 50% { opacity: 0.65; }
+    }
+    .wave-title { font-size: 16px; font-weight: 800; color: var(--text-primary); margin-bottom: 8px; letter-spacing: -0.01em; }
+    .wave-desc  { font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px; }
+    .wave-progress-bar { height: 6px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden; margin-bottom: 8px; }
+    .wave-progress-fill { height: 100%; border-radius: 3px; transition: width 0.8s ease; }
+    .wave-1 .wave-progress-fill { background: linear-gradient(90deg, #34d399, #10b981); }
+    .wave-2 .wave-progress-fill { background: linear-gradient(90deg, #4a9eff, #6b8afe); }
+    .wave-3 .wave-progress-fill { background: linear-gradient(90deg, #8a93a8, #6b7280); }
+    .wave-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); font-weight: 600; }
+
+    /* ===== CARDS ===== */
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; margin-bottom: 16px;
+    }
+    .card:last-child { margin-bottom: 0; }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+    .card-title    { font-size: 15px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.01em; }
+    .card-subtitle { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+
+    /* ===== DATA TABLE ===== */
+    .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .data-table th {
+      text-align: left; padding: 10px 12px; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted);
+      border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    .data-table td {
+      padding: 11px 12px; color: var(--text-secondary);
+      border-bottom: 1px solid rgba(255,255,255,0.03); vertical-align: middle;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tbody tr:hover td { background: rgba(255,255,255,0.02); color: var(--text-primary); }
+
+    /* ===== STATUS BADGES ===== */
+    .status-badge {
+      display: inline-flex; align-items: center; padding: 3px 9px;
+      border-radius: 20px; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.02em; white-space: nowrap;
+    }
+    .status-active   { background: var(--accent-green-dim);  color: var(--accent-green);  }
+    .status-review   { background: var(--accent-amber-dim);  color: var(--accent-amber);  }
+    .status-blocked  { background: var(--accent-red-dim);    color: var(--accent-red);    }
+    .status-approved { background: var(--accent-blue-dim);   color: var(--accent-blue);   }
+
+    /* ===== TIMELINE ===== */
+    .timeline { display: flex; flex-direction: column; gap: 10px; }
+    .timeline-week {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; transition: border-color var(--transition);
+    }
+    .timeline-week.current { border-color: rgba(74,158,255,0.3); box-shadow: 0 0 0 1px rgba(74,158,255,0.08); }
+    .timeline-week-header {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 18px; cursor: pointer; user-select: none;
+    }
+    .timeline-week-header:hover { background: rgba(255,255,255,0.015); }
+    .week-chip {
+      font-size: 11px; font-weight: 800; padding: 3px 10px;
+      border-radius: 20px; white-space: nowrap; flex-shrink: 0; letter-spacing: 0.02em;
+    }
+    .wave-1-chip { background: var(--accent-green-dim); color: var(--accent-green); }
+    .wave-2-chip { background: var(--accent-blue-dim);  color: var(--accent-blue);  }
+    .wave-3-chip { background: var(--accent-amber-dim); color: var(--accent-amber); }
+    .current-chip {
+      background: linear-gradient(135deg,rgba(74,158,255,0.2),rgba(107,138,254,0.2));
+      color: var(--accent-blue); border: 1px solid rgba(74,158,255,0.3);
+    }
+    .timeline-week-title { font-size: 14px; font-weight: 600; color: var(--text-primary); flex: 1; }
+    .timeline-week-toggle { font-size: 12px; color: var(--text-muted); transition: transform var(--transition); }
+    .timeline-week.open .timeline-week-toggle { transform: rotate(180deg); }
+    .timeline-week-tasks {
+      display: none; padding: 0 18px 16px; border-top: 1px solid var(--border);
+    }
+    .timeline-week.open .timeline-week-tasks { display: block; }
+    .timeline-task {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.03); font-size: 13px;
+    }
+    .timeline-task:last-child { border-bottom: none; }
+    .task-check {
+      width: 16px; height: 16px; border-radius: 4px; border: 2px solid var(--border-strong);
+      flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition); cursor: pointer;
+    }
+    .task-check.done { background: var(--accent-green); border-color: var(--accent-green); color: white; font-size: 10px; }
+    .task-text { color: var(--text-secondary); flex: 1; line-height: 1.5; }
+    .task-text.done { text-decoration: line-through; color: var(--text-muted); }
+    .task-owner {
+      font-size: 11px; color: var(--text-muted); font-weight: 600; white-space: nowrap;
+      background: rgba(255,255,255,0.04); padding: 2px 7px; border-radius: 20px; border: 1px solid var(--border);
+    }
+
+    /* ===== AUP RULES ===== */
+    .aup-rules { display: flex; flex-direction: column; gap: 12px; }
+    .aup-rule {
+      display: flex; align-items: flex-start; gap: 16px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; transition: all var(--transition);
+    }
+    .aup-rule:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+    .aup-rule-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+    }
+    .aup-rule-title { font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
+    .aup-rule-text  { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+
+    /* ===== DECISION TREE ===== */
+    .decision-tree { padding: 4px 0; }
+    .decision-node {
+      display: inline-flex; align-items: center; padding: 8px 14px;
+      border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; margin: 6px 0;
+    }
+    .decision-question { background: rgba(255,255,255,0.05); border: 1px solid var(--border-strong); color: var(--text-primary); }
+    .decision-yes  { background: var(--accent-green-dim);  border: 1px solid rgba(52,211,153,0.2);   color: var(--accent-green); }
+    .decision-warn { background: var(--accent-amber-dim);  border: 1px solid rgba(251,191,36,0.2);   color: var(--accent-amber); }
+    .decision-no   { background: var(--accent-red-dim);    border: 1px solid rgba(248,113,113,0.2);  color: var(--accent-red);   }
+    .decision-branch {
+      display: flex; gap: 32px; margin-left: 20px; margin-top: 4px;
+      padding-left: 16px; border-left: 1px dashed var(--border-strong);
+    }
+    .decision-branch-label { font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 4px; }
+    .label-yes { color: var(--accent-green); }
+    .label-no  { color: var(--accent-red);   }
+    .decision-arrow { font-size: 16px; color: var(--text-muted); margin: 2px 0; line-height: 1; }
+
+    /* ===== TOOLS GRID ===== */
+    .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 4px; }
+    .tool-card {
+      background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px; transition: all var(--transition);
+    }
+    .tool-card:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+    .tool-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .tool-icon {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;
+    }
+    .tool-name  { font-size: 13px; font-weight: 700; color: var(--text-primary); line-height: 1.3; }
+    .tool-badge { font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 20px; margin-top: 2px; display: inline-block; }
+    .tool-desc  { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+    /* ===== TRIAGE ===== */
+    .triage-container { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .triage-column { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .triage-green { border-top: 3px solid var(--accent-green); }
+    .triage-amber { border-top: 3px solid var(--accent-amber); }
+    .triage-red   { border-top: 3px solid var(--accent-red); }
+    .triage-header { display: flex; align-items: center; gap: 8px; padding: 14px 16px; border-bottom: 1px solid var(--border); }
+    .triage-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .triage-green .triage-dot { background: var(--accent-green); box-shadow: 0 0 6px rgba(52,211,153,0.5); }
+    .triage-amber .triage-dot { background: var(--accent-amber); box-shadow: 0 0 6px rgba(251,191,36,0.5); }
+    .triage-red   .triage-dot { background: var(--accent-red);   box-shadow: 0 0 6px rgba(248,113,113,0.5); }
+    .triage-header h3 { font-size: 13px; font-weight: 700; flex: 1; }
+    .triage-green .triage-header h3 { color: var(--accent-green); }
+    .triage-amber .triage-header h3 { color: var(--accent-amber); }
+    .triage-red   .triage-header h3 { color: var(--accent-red);   }
+    .triage-count {
+      font-size: 12px; font-weight: 800; width: 24px; height: 24px;
+      border-radius: 6px; display: flex; align-items: center; justify-content: center;
+    }
+    .triage-green .triage-count { background: var(--accent-green-dim); color: var(--accent-green); }
+    .triage-amber .triage-count { background: var(--accent-amber-dim); color: var(--accent-amber); }
+    .triage-red   .triage-count { background: var(--accent-red-dim);   color: var(--accent-red);   }
+    .triage-body { padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .triage-item {
+      padding: 10px 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: rgba(255,255,255,0.02);
+      transition: all var(--transition);
+    }
+    .triage-item:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+    .triage-item-title { font-size: 12.5px; font-weight: 600; color: var(--text-primary); margin-bottom: 3px; }
+    .triage-item-desc  { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+
+    /* ===== TRAINING TIERS ===== */
+    .training-tier {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; margin-bottom: 16px; transition: all var(--transition);
+    }
+    .training-tier:hover { background: var(--bg-hover); }
+    .training-tier-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+    .training-tier-badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; letter-spacing: 0.02em; }
+
+    /* ===== METRIC BARS ===== */
+    .metric-bar { height: 6px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden; }
+    .metric-bar-fill { height: 100%; border-radius: 3px; transition: width 0.8s ease; }
+    .metric-bar-group { margin-bottom: 14px; }
+    .metric-bar-group:last-child { margin-bottom: 0; }
+    .metric-bar-label {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 6px; font-size: 12.5px; color: var(--text-secondary);
+    }
+
+    /* ===== PLAYBOOK CARDS ===== */
+    .playbook-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; transition: all var(--transition);
+    }
+    .playbook-card:hover {
+      background: var(--bg-hover); border-color: var(--border-strong);
+      transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+    .playbook-num { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+    .playbook-icon { font-size: 28px; margin-bottom: 12px; display: block; }
+    .playbook-title { font-size: 14px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
+    .playbook-function { font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .playbook-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+    .playbook-level { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 20px; margin-top: 10px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .level-green { background: var(--accent-green-dim); color: var(--accent-green); }
+    .level-amber { background: var(--accent-amber-dim); color: var(--accent-amber); }
+
+    /* ===== CHAMPION CARDS ===== */
+    .champion-card {
+      background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; display: flex; align-items: center; gap: 12px;
+      transition: all var(--transition);
+    }
+    .champion-card:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+    .champion-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, rgba(74,158,255,0.2), rgba(167,139,250,0.2));
+      border: 1px solid var(--border-strong);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800; color: var(--text-primary); flex-shrink: 0;
+    }
+    .champion-name     { font-size: 13px; font-weight: 700; color: var(--text-primary); }
+    .champion-market   { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .champion-function {
+      font-size: 11px; color: var(--text-secondary);
+      background: rgba(255,255,255,0.04); padding: 1px 7px;
+      border-radius: 20px; border: 1px solid var(--border); margin-top: 4px; display: inline-block;
+    }
+
+    /* ===== H2 READINESS ===== */
+    .readiness-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .readiness-item:last-child { border-bottom: none; }
+    .readiness-check {
+      width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border-strong);
+      flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 10px; margin-top: 1px;
+    }
+    .readiness-check.done { background: var(--accent-green); border-color: var(--accent-green); color: white; }
+    .readiness-text { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+    .readiness-text.done { color: var(--text-muted); text-decoration: line-through; }
+
+    /* ===== MODALS ===== */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      z-index: 1000; display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background: var(--bg-card); border: 1px solid var(--border-strong);
+      border-radius: 14px; padding: 28px; width: 100%; max-width: 520px;
+      max-height: 90vh; overflow-y: auto;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.6); animation: modalIn 0.2s ease;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.96) translateY(-8px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal h3 { font-size: 18px; font-weight: 800; color: var(--text-primary); margin-bottom: 8px; letter-spacing: -0.02em; }
+    .modal > p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px; }
+
+    /* ===== FORMS ===== */
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary);
+      text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px;
+    }
+    .form-select, .form-textarea, .form-input {
+      width: 100%; background: rgba(255,255,255,0.03); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm); padding: 10px 12px;
+      color: var(--text-primary); font-size: 13px; font-family: inherit;
+      outline: none; transition: border-color var(--transition); appearance: none;
+    }
+    .form-select:focus, .form-textarea:focus, .form-input:focus {
+      border-color: var(--accent-blue); background: rgba(74,158,255,0.04);
+    }
+    .form-textarea { height: 90px; resize: vertical; line-height: 1.6; }
+    .form-select option { background: #1a2035; }
+    .modal-actions {
+      display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;
+      padding-top: 16px; border-top: 1px solid var(--border);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1100px) {
+      .grid-4 { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 900px) {
+      .grid-3 { grid-template-columns: repeat(2,1fr); }
+      .triage-container { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; }
+      .mobile-toggle { display: flex; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2,1fr); }
+      .topbar-actions .btn-ghost { display: none; }
+      .amnesty-banner { flex-wrap: wrap; }
+    }
+    @media (max-width: 480px) {
+      .grid-4 { grid-template-columns: 1fr; }
+      .content { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
 
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-header">
@@ -75,14 +663,14 @@
     <button class="mobile-toggle">☰</button>
     <div class="topbar-title" id="pageTitle">Dashboard</div>
     <div class="topbar-actions">
-      <button class="btn btn-ghost">📋 Report Incident</button>
-      <button class="btn btn-primary">+ New Use Case</button>
+      <button class="btn btn-ghost" id="btnReport">📋 Report Incident</button>
+      <button class="btn btn-primary" id="btnUseCase">+ New Use Case</button>
     </div>
   </div>
 
   <div class="content">
 
-    
+    <!-- ===== DASHBOARD ===== -->
     <div class="page active" id="page-dashboard">
       <div class="callout">
         <div class="callout-quote">"We gave 1,000 five-year-olds a magic wand. There's no taking it back — so we need to ensure we manage it safely and give education, training, safety nets so that we use it for good, not bad."</div>
@@ -101,7 +689,6 @@
         </div>
       </div>
 
-      
       <div class="grid-4" style="margin-bottom: 24px">
         <div class="stat-card">
           <div class="stat-icon" style="background: var(--accent-blue-dim)">🎓</div>
@@ -129,7 +716,6 @@
         </div>
       </div>
 
-      
       <div class="section-header">
         <h2>Three Waves of Horizon 1</h2>
         <p>Managing the reality of AI already being in everyone's hands — safety nets before strategy.</p>
@@ -159,7 +745,6 @@
         </div>
       </div>
 
-      
       <div class="card" style="margin-top: 24px">
         <div class="card-header">
           <div>
@@ -218,19 +803,16 @@
       </div>
     </div>
 
-    
+    <!-- ===== TIMELINE ===== -->
     <div class="page" id="page-timeline">
       <div class="section-header">
         <h2>12-Week Implementation Timeline</h2>
         <p>Every week has specific actions, owners, and deliverables. Check tasks as they're completed to track real progress.</p>
       </div>
-
-      <div class="timeline" id="timelineContainer">
-        
-      </div>
+      <div class="timeline" id="timelineContainer"></div>
     </div>
 
-    
+    <!-- ===== AUP ===== -->
     <div class="page" id="page-aup">
       <div class="section-header">
         <h2>AI Acceptable Use Policy</h2>
@@ -275,7 +857,6 @@
         </div>
       </div>
 
-      
       <div class="card" style="margin-top: 28px">
         <div class="card-header">
           <div>
@@ -325,7 +906,7 @@
       </div>
     </div>
 
-    
+    <!-- ===== TOOLS ===== -->
     <div class="page" id="page-tools">
       <div class="section-header">
         <h2>Approved AI Tools Register</h2>
@@ -336,9 +917,7 @@
         <div class="card-header">
           <div class="card-title" style="color: var(--accent-green)">✅ Approved — Use for work within AUP rules</div>
         </div>
-        <div class="tools-grid" id="approvedTools">
-          
-        </div>
+        <div class="tools-grid" id="approvedTools"></div>
       </div>
 
       <div class="card">
@@ -363,7 +942,7 @@
       </div>
     </div>
 
-    
+    <!-- ===== TRIAGE ===== -->
     <div class="page" id="page-triage">
       <div class="section-header">
         <h2>Use-Case Triage</h2>
@@ -377,9 +956,7 @@
             <h3>GREEN — Go</h3>
             <span class="triage-count" id="greenCount">14</span>
           </div>
-          <div class="triage-body" id="greenItems">
-            
-          </div>
+          <div class="triage-body" id="greenItems"></div>
         </div>
         <div class="triage-column triage-amber">
           <div class="triage-header">
@@ -409,7 +986,7 @@
       </div>
     </div>
 
-    
+    <!-- ===== TRAINING ===== -->
     <div class="page" id="page-training">
       <div class="section-header">
         <h2>AI Literacy Program</h2>
@@ -491,19 +1068,16 @@
       </div>
     </div>
 
-    
+    <!-- ===== PLAYBOOKS ===== -->
     <div class="page" id="page-playbooks">
       <div class="section-header">
         <h2>Quick-Start Playbooks</h2>
         <p>Each playbook is 1–2 pages: when to use it, prompt template, data boundaries, review checklist, failure modes. Ship fast, refine later.</p>
       </div>
-
-      <div class="grid-4" id="playbookGrid">
-        
-      </div>
+      <div class="grid-4" id="playbookGrid"></div>
     </div>
 
-    
+    <!-- ===== CHAMPIONS ===== -->
     <div class="page" id="page-champions">
       <div class="section-header">
         <h2>AI Champions Network</h2>
@@ -537,9 +1111,7 @@
         <div class="card-header">
           <div class="card-title">Champion Network by Market &amp; Function</div>
         </div>
-        <div class="grid-4" id="championGrid">
-          
-        </div>
+        <div class="grid-4" id="championGrid"></div>
       </div>
 
       <div class="card" style="margin-top:20px; border-left: 3px solid var(--accent-purple)">
@@ -555,7 +1127,7 @@
       </div>
     </div>
 
-    
+    <!-- ===== METRICS ===== -->
     <div class="page" id="page-metrics">
       <div class="section-header">
         <h2>Metrics &amp; Pulse</h2>
@@ -633,7 +1205,7 @@
       </div>
     </div>
 
-    
+    <!-- ===== BRIDGE ===== -->
     <div class="page" id="page-bridge">
       <div class="section-header">
         <h2>Bridge to Horizon 2</h2>
@@ -698,9 +1270,7 @@
             <div class="card-subtitle">What must be true before we start Horizon 2 — the 18-month enterprise plan</div>
           </div>
         </div>
-        <div id="h2Readiness">
-          
-        </div>
+        <div id="h2Readiness"></div>
       </div>
     </div>
 
@@ -708,6 +1278,7 @@
 </div>
 
 
+<!-- ===== MODAL: REPORT INCIDENT ===== -->
 <div class="modal-overlay" id="modal-report">
   <div class="modal">
     <h3>🕊️ Report an AI Incident</h3>
@@ -747,13 +1318,14 @@
       </select>
     </div>
     <div class="modal-actions">
-      <button class="btn btn-ghost">Cancel</button>
+      <button class="btn btn-ghost" onclick="closeModal('modal-report')">Cancel</button>
       <button class="btn btn-primary">Submit Report</button>
     </div>
   </div>
 </div>
 
 
+<!-- ===== MODAL: NEW USE CASE ===== -->
 <div class="modal-overlay" id="modal-usecase">
   <div class="modal">
     <h3>⚡ Submit a Use Case for Triage</h3>
@@ -812,11 +1384,413 @@
       </select>
     </div>
     <div class="modal-actions">
-      <button class="btn btn-ghost">Cancel</button>
+      <button class="btn btn-ghost" onclick="closeModal('modal-usecase')">Cancel</button>
       <button class="btn btn-primary">Submit for Triage</button>
     </div>
   </div>
 </div>
 
 
+<script>
+/* =========================================================
+   DATA
+   ========================================================= */
 
+const CURRENT_WEEK = 6;
+
+const pageTitles = {
+  dashboard: 'Dashboard',
+  timeline:  '12-Week Timeline',
+  aup:       'Acceptable Use Policy',
+  tools:     'Approved Tools Register',
+  triage:    'Use-Case Triage',
+  training:  'AI Literacy Program',
+  playbooks: 'Quick-Start Playbooks',
+  champions: 'AI Champions Network',
+  metrics:   'Metrics & Pulse',
+  bridge:    'Bridge to Horizon 2',
+};
+
+const timelineData = [
+  { week:1, wave:1, title:'Shadow AI Baseline', tasks:[
+    { text:'Launch anonymous survey: What AI tools are staff using?', owner:'AI Lead', done:true },
+    { text:'Intercept IT logs for unsanctioned AI traffic and domains', owner:'IT Security', done:true },
+    { text:'Draft 1-page AUP first pass and circulate for review', owner:'Legal / AI Lead', done:true },
+  ]},
+  { week:2, wave:1, title:'AUP & Tools Register Published', tasks:[
+    { text:'AUP reviewed and signed off by Legal, Compliance, HR', owner:'Legal', done:true },
+    { text:'AUP published to intranet and pinned in Slack', owner:'Comms', done:true },
+    { text:'Approved Tools Register v0 published', owner:'IT / AI Lead', done:true },
+  ]},
+  { week:3, wave:1, title:'Communication Blitz & DLP Active', tasks:[
+    { text:'CEO/CRO all-hands message on AI policy and amnesty period', owner:'EXCO', done:true },
+    { text:'DLP rules active — flag sensitive data patterns in AI prompts', owner:'IT Security', done:true },
+    { text:'Amnesty period opens, comms to all staff', owner:'HR / AI Lead', done:true },
+  ]},
+  { week:4, wave:2, title:'Champions Recruited & Onboarded', tasks:[
+    { text:'18 AI Champions identified across markets and functions', owner:'AI Lead', done:true },
+    { text:'Champions briefed, roles confirmed, Slack channel live', owner:'AI Lead', done:true },
+    { text:'#ai-help channel launched with pinned resources', owner:'Comms', done:true },
+  ]},
+  { week:5, wave:2, title:'Tier 1 Training Live', tasks:[
+    { text:'Tier 1 Foundation eLearning launched (60-min, all staff)', owner:'L&D', done:true },
+    { text:'Manager comms: direct reports to complete training by W8', owner:'HR', done:true },
+    { text:'First batch of triage use cases processed — target 5+', owner:'Champions', done:true },
+  ]},
+  { week:6, wave:2, title:'Practitioner Workshops Begin', tasks:[
+    { text:'Tier 2 Practitioner Workshop — Claims team (2 sessions)', owner:'AI Lead', done:true },
+    { text:'Tier 2 Practitioner Workshop — Technology team (3 sessions)', owner:'AI Lead', done:true },
+    { text:'Playbooks 1–4 published and circulated to Champions', owner:'Champions', done:true },
+  ]},
+  { week:7, wave:2, title:'Underwriting & Finance Enablement', tasks:[
+    { text:'Tier 2 Workshop — Underwriting team', owner:'AI Lead', done:false },
+    { text:'Manager Enablement: Underwriting leadership (60-min session)', owner:'AI Lead', done:false },
+    { text:'Playbooks 5–6 published', owner:'Champions', done:false },
+  ]},
+  { week:8, wave:2, title:'Full Coverage & Wave 2 Review', tasks:[
+    { text:'Tier 2 Workshop — Finance and HR teams', owner:'AI Lead', done:false },
+    { text:'Tier 1 completion rate check — escalate if below 70%', owner:'L&D', done:false },
+    { text:'Wave 2 retrospective: what worked, what needs adjustment', owner:'AI Lead', done:false },
+  ]},
+  { week:9, wave:3, title:'Governance Cadence & Metrics Baseline', tasks:[
+    { text:'Launch fortnightly AI governance call with Champions', owner:'AI Lead', done:false },
+    { text:'Shadow AI monthly report: compare against Week 1 baseline', owner:'IT Security', done:false },
+    { text:'DLP alert trend analysis published to leadership', owner:'IT Security', done:false },
+  ]},
+  { week:10, wave:3, title:'Pulse Survey Launch', tasks:[
+    { text:'Week 10 pulse survey distributed (5 questions, all staff)', owner:'AI Lead', done:false },
+    { text:'Tier 1 completion target ≥80% — escalation plan if not met', owner:'HR', done:false },
+    { text:'Playbooks 9–10 published to complete the set', owner:'Champions', done:false },
+  ]},
+  { week:11, wave:3, title:'Results & Horizon 2 Preparation', tasks:[
+    { text:'Pulse survey results analyzed and shared with EXCO', owner:'AI Lead', done:false },
+    { text:'Horizon 2 brief drafted: scope, mandate, budget ask', owner:'AI Lead', done:false },
+    { text:'EXCO update session: Horizon 1 outcomes preview', owner:'AI Lead', done:false },
+  ]},
+  { week:12, wave:3, title:'Horizon 1 Complete', tasks:[
+    { text:'H1 Outcomes Report published (shadow AI, training, triage, costs)', owner:'AI Lead', done:false },
+    { text:'EXCO sign-off on Horizon 2 mandate and resourcing', owner:'EXCO', done:false },
+    { text:'Transition briefing: what carries forward, what changes', owner:'AI Lead', done:false },
+  ]},
+];
+
+const toolsData = {
+  approved: [
+    { name:'Claude.ai Enterprise',   icon:'🤖', badge:'Anthropic',  desc:'Text generation, analysis, coding. Enterprise tier — vendor does not train on inputs.' },
+    { name:'GitHub Copilot',          icon:'💻', badge:'Microsoft',  desc:'AI code completion in IDE. Enterprise license with tenant data isolation.' },
+    { name:'M365 Copilot',            icon:'📊', badge:'Microsoft',  desc:'Word, Excel, Teams AI. Covered by Group M365 enterprise agreement.' },
+    { name:'Glean',                   icon:'🔍', badge:'Approved',   desc:'Enterprise AI search across internal systems. No external data sharing.' },
+    { name:'Speechmatics',            icon:'🎙', badge:'Approved',   desc:'Speech-to-text transcription. Approved for internal meeting notes.' },
+    { name:'Whisper (self-hosted)',   icon:'🔊', badge:'Internal',   desc:'IT-managed transcription model. Data never leaves our perimeter.' },
+    { name:'Grammarly Business',      icon:'✏️', badge:'Approved',   desc:'Writing assistant. Business tier — team data not used for model training.' },
+  ],
+  review: [
+    { name:'Google Gemini',    icon:'♊', badge:'Under Review', desc:'Awaiting DPA review and data residency assessment for APAC markets.' },
+    { name:'Midjourney',       icon:'🎨', badge:'Under Review', desc:'Image generation. Reviewing IP ownership terms and content policy.' },
+    { name:'Perplexity AI',    icon:'🔎', badge:'Under Review', desc:'AI search. Assessing enterprise tier data handling commitments.' },
+    { name:'Notion AI',        icon:'📝', badge:'Under Review', desc:'Reviewing data retention policy and integration with existing stack.' },
+  ],
+  blocked: [
+    { name:'ChatGPT (Consumer)',    icon:'⛔', badge:'Prohibited', desc:'Free/Plus tier. No enterprise DPA. OpenAI may use inputs to train models.' },
+    { name:'Character.AI',          icon:'⛔', badge:'Prohibited', desc:'Consumer product. No enterprise controls or data protection agreement.' },
+    { name:'Replicate (public API)', icon:'⛔', badge:'Prohibited', desc:'Public inference API. No data protection for enterprise use.' },
+    { name:'Any free consumer AI',  icon:'⛔', badge:'Prohibited', desc:'Any free-tier AI tool not on the Approved list is prohibited for work use.' },
+  ],
+};
+
+const triageData = {
+  green: [
+    { title:'Meeting notes & summaries',     desc:'Internal audio → summary. No client data.' },
+    { title:'Email drafting',                 desc:'Personal productivity. Standard internal data.' },
+    { title:'Code review assistance',         desc:'Internal codebase review via Copilot.' },
+    { title:'Policy document summarization',  desc:'Internal policies only. Public classification.' },
+    { title:'Excel formula generation',       desc:'Data analysis templates, no client data.' },
+    { title:'Job description writing',        desc:'HR use. Internal data, no PII.' },
+    { title:'Presentation slide drafting',    desc:'Internal strategy decks. No sensitive data.' },
+    { title:'RFP response assistance',        desc:'Public product info only, reviewed before send.' },
+    { title:'Internal comms drafting',        desc:'Newsletters, updates. Reviewed before publish.' },
+    { title:'Training material creation',     desc:'Internal L&D. No sensitive information.' },
+    { title:'Data classification queries',    desc:'AI explains data types — no actual data shared.' },
+    { title:'Process documentation',          desc:'Workflow docs. No client or regulated data.' },
+    { title:'Competitive analysis research',  desc:'Public information only.' },
+    { title:'Internal FAQ drafting',          desc:'Knowledge base articles. Public classification.' },
+  ],
+  amber: [
+    { title:'Regulatory document summarization', desc:'Approved tool required. Human review mandatory. No client names.' },
+    { title:'Claims handler notes analysis',      desc:'Anonymized notes only. PII must be removed first.' },
+    { title:'Financial report commentary',        desc:'Internal financials. Approved tool, no external sharing without review.' },
+    { title:'Underwriting memo drafting',         desc:'Template-based prompts only. Risk data reviewed by UW before use.' },
+    { title:'HR policy interpretation',           desc:'Internal guidance only. Compliance must review output before sharing.' },
+    { title:'Client presentation personalization',desc:'Public client info only. No policy/claims data. Legal review before send.' },
+  ],
+  red: [
+    { title:'Automated claims decisions',    desc:'Regulatory and liability risk. Requires Horizon 2 governance framework.' },
+    { title:'Client-facing AI agent',        desc:'Direct AI interaction with customers. Full governance required first.' },
+    { title:'Actuarial model AI integration',desc:'Pricing implications. Requires formal risk assessment and EXCO sign-off.' },
+  ],
+};
+
+const playbooksData = [
+  { num:1, title:'Email Drafting',            icon:'📧', fn:'All Functions',     level:'green', desc:'Draft professional emails using Claude. When to use, prompt template, review checklist.' },
+  { num:2, title:'Meeting Summaries',          icon:'📋', fn:'All Functions',     level:'green', desc:'Turn meeting transcripts into action-oriented summaries with owners and deadlines.' },
+  { num:3, title:'Code Review',               icon:'💻', fn:'Technology',        level:'green', desc:'Use Copilot for code review, documentation generation, and bug identification.' },
+  { num:4, title:'Policy Summarization',      icon:'📄', fn:'Compliance / Legal', level:'green', desc:'Summarize long internal policies into plain-English summaries. No client data.' },
+  { num:5, title:'Excel & Data Analysis',     icon:'📊', fn:'Finance / All',     level:'green', desc:'Generate formulas, write SQL queries, explain datasets. No client data inputs.' },
+  { num:6, title:'Job Description Writing',   icon:'👤', fn:'HR / People',       level:'green', desc:'Draft and improve job descriptions. Template prompts and bias review checklist.' },
+  { num:7, title:'RFP Response Drafting',     icon:'📑', fn:'Underwriting',      level:'amber', desc:'Structure responses to RFPs using public product info. Review checklist included.' },
+  { num:8, title:'Claims Doc Summarization',  icon:'🔍', fn:'Claims',            level:'amber', desc:'Anonymized claims note summarization. PII removal steps and review requirements.' },
+];
+
+const championsData = [
+  { name:'Wei Lin Tan',      market:'🇸🇬 Singapore', fn:'Technology',    initials:'WT' },
+  { name:'Priya Sharma',     market:'🇸🇬 Singapore', fn:'Claims',        initials:'PS' },
+  { name:'James Ng',         market:'🇸🇬 Singapore', fn:'Underwriting',  initials:'JN' },
+  { name:'Sarah Chen',       market:'🇸🇬 Singapore', fn:'HR / People',   initials:'SC' },
+  { name:'Michael Zhang',    market:'🇸🇬 Singapore', fn:'Finance',       initials:'MZ' },
+  { name:'Tom Bradley',      market:'🇦🇺 Australia', fn:'Technology',    initials:'TB' },
+  { name:'Anita Patel',      market:'🇦🇺 Australia', fn:'Claims',        initials:'AP' },
+  { name:"Ryan O'Brien",     market:'🇦🇺 Australia', fn:'Underwriting',  initials:'RO' },
+  { name:'Emma Wilson',      market:'🇦🇺 Australia', fn:'Compliance',    initials:'EW' },
+  { name:'David Kim',        market:'🇦🇺 Australia', fn:'Operations',    initials:'DK' },
+  { name:'Fiona Lam',        market:'🇭🇰 Hong Kong', fn:'Technology',    initials:'FL' },
+  { name:'Marcus Ho',        market:'🇭🇰 Hong Kong', fn:'Finance',       initials:'MH' },
+  { name:'Jessica Wong',     market:'🇭🇰 Hong Kong', fn:'Legal',         initials:'JW' },
+  { name:'Eric Cheung',      market:'🇭🇰 Hong Kong', fn:'Claims',        initials:'EC' },
+  { name:'Yuki Tanaka',      market:'🇯🇵 Japan',     fn:'Technology',    initials:'YT' },
+  { name:'Hiroshi Mori',     market:'🇯🇵 Japan',     fn:'Underwriting',  initials:'HM' },
+  { name:'Akiko Sato',       market:'🇯🇵 Japan',     fn:'Operations',    initials:'AS' },
+  { name:'Kenji Yamamoto',   market:'🇯🇵 Japan',     fn:'Finance',       initials:'KY' },
+];
+
+const h2ReadinessData = [
+  { text:'Foundation training completion ≥80% across all markets',             done:false },
+  { text:'AI Champions network active and engaged in all 4 markets',           done:true  },
+  { text:'Shadow AI incidents down ≥50% from Week 1 baseline',                 done:true  },
+  { text:'10 Quick-Start Playbooks published and in active use',               done:false },
+  { text:'Approved Tools Register v1 with full DPA documentation',             done:false },
+  { text:'Governance-lite cadence running for ≥4 consecutive weeks',           done:false },
+  { text:'Week 10 pulse survey completed with Week 1 comparison data',         done:false },
+  { text:'EXCO briefed on H1 outcomes and Horizon 2 mandate approved',         done:false },
+  { text:'RED use cases backlog documented and prioritised for H2',            done:true  },
+  { text:'H1 Outcomes Report approved by program sponsor',                     done:false },
+];
+
+
+/* =========================================================
+   RENDER FUNCTIONS
+   ========================================================= */
+
+function renderTimeline() {
+  const container = document.getElementById('timelineContainer');
+  const waveClass = ['','wave-1-chip','wave-2-chip','wave-3-chip'];
+  container.innerHTML = timelineData.map(w => {
+    const isCurrent = w.week === CURRENT_WEEK;
+    const tasks = w.tasks.map((t, ti) => `
+      <div class="timeline-task">
+        <div class="task-check ${t.done ? 'done' : ''}" data-week="${w.week}" data-task="${ti}">
+          ${t.done ? '✓' : ''}
+        </div>
+        <span class="task-text ${t.done ? 'done' : ''}">${t.text}</span>
+        <span class="task-owner">${t.owner}</span>
+      </div>
+    `).join('');
+    return `
+      <div class="timeline-week ${isCurrent ? 'current open' : ''}">
+        <div class="timeline-week-header" onclick="toggleWeek(this)">
+          <span class="week-chip ${waveClass[w.wave]}">W${w.week}</span>
+          ${isCurrent ? '<span class="week-chip current-chip">Current</span>' : ''}
+          <span class="timeline-week-title">${w.title}</span>
+          <span class="timeline-week-toggle">▼</span>
+        </div>
+        <div class="timeline-week-tasks">${tasks}</div>
+      </div>
+    `;
+  }).join('');
+
+  container.querySelectorAll('.task-check').forEach(el => {
+    el.addEventListener('click', e => {
+      e.stopPropagation();
+      el.classList.toggle('done');
+      el.innerHTML = el.classList.contains('done') ? '✓' : '';
+      el.nextElementSibling.classList.toggle('done', el.classList.contains('done'));
+    });
+  });
+}
+
+function toggleWeek(header) {
+  header.parentElement.classList.toggle('open');
+}
+
+function renderBadge(badge, type) {
+  const colors = {
+    'Anthropic':    'color:var(--accent-purple);background:var(--accent-purple-dim)',
+    'Microsoft':    'color:var(--accent-blue);background:var(--accent-blue-dim)',
+    'Approved':     'color:var(--accent-green);background:var(--accent-green-dim)',
+    'Internal':     'color:var(--accent-cyan);background:var(--accent-cyan-dim)',
+    'Under Review': 'color:var(--accent-amber);background:var(--accent-amber-dim)',
+    'Prohibited':   'color:var(--accent-red);background:var(--accent-red-dim)',
+  };
+  const s = colors[badge] || 'color:var(--text-muted);background:rgba(255,255,255,0.05)';
+  return `<span class="tool-badge" style="${s}">${badge}</span>`;
+}
+
+function renderTools() {
+  const sections = [
+    { id:'approvedTools', key:'approved' },
+    { id:'reviewTools',   key:'review'   },
+    { id:'blockedTools',  key:'blocked'  },
+  ];
+  sections.forEach(({ id, key }) => {
+    const el = document.getElementById(id);
+    el.innerHTML = toolsData[key].map(t => `
+      <div class="tool-card">
+        <div class="tool-card-header">
+          <div class="tool-icon">${t.icon}</div>
+          <div>
+            <div class="tool-name">${t.name}</div>
+            ${renderBadge(t.badge)}
+          </div>
+        </div>
+        <div class="tool-desc">${t.desc}</div>
+      </div>
+    `).join('');
+  });
+}
+
+function renderTriage() {
+  const sections = [
+    { bodyId:'greenItems', countId:'greenCount', key:'green' },
+    { bodyId:'amberItems', countId:'amberCount', key:'amber' },
+    { bodyId:'redItems',   countId:'redCount',   key:'red'   },
+  ];
+  sections.forEach(({ bodyId, countId, key }) => {
+    const items = triageData[key];
+    document.getElementById(countId).textContent = items.length;
+    document.getElementById(bodyId).innerHTML = items.map(i => `
+      <div class="triage-item">
+        <div class="triage-item-title">${i.title}</div>
+        <div class="triage-item-desc">${i.desc}</div>
+      </div>
+    `).join('');
+  });
+}
+
+function renderPlaybooks() {
+  document.getElementById('playbookGrid').innerHTML = playbooksData.map(p => `
+    <div class="playbook-card">
+      <div class="playbook-num">Playbook #${p.num}</div>
+      <span class="playbook-icon">${p.icon}</span>
+      <div class="playbook-title">${p.title}</div>
+      <div class="playbook-function">${p.fn}</div>
+      <div class="playbook-desc">${p.desc}</div>
+      <span class="playbook-level level-${p.level}">${p.level === 'green' ? '✓ Go' : '⚠ Review Required'}</span>
+    </div>
+  `).join('');
+}
+
+function renderChampions() {
+  document.getElementById('championGrid').innerHTML = championsData.map(c => `
+    <div class="champion-card">
+      <div class="champion-avatar">${c.initials}</div>
+      <div>
+        <div class="champion-name">${c.name}</div>
+        <div class="champion-market">${c.market}</div>
+        <span class="champion-function">${c.fn}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderH2Readiness() {
+  const done   = h2ReadinessData.filter(i => i.done).length;
+  const total  = h2ReadinessData.length;
+  const pct    = Math.round((done / total) * 100);
+  document.getElementById('h2Readiness').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border)">
+      <span style="font-size:13px;color:var(--text-secondary)">${done} of ${total} conditions met</span>
+      <span style="font-size:22px;font-weight:800;color:${pct >= 80 ? 'var(--accent-green)' : pct >= 50 ? 'var(--accent-amber)' : 'var(--accent-red)'}">${pct}%</span>
+    </div>
+    ${h2ReadinessData.map(i => `
+      <div class="readiness-item">
+        <div class="readiness-check ${i.done ? 'done' : ''}">${i.done ? '✓' : ''}</div>
+        <span class="readiness-text ${i.done ? 'done' : ''}">${i.text}</span>
+      </div>
+    `).join('')}
+  `;
+}
+
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+function navigate(page) {
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  const navEl = document.querySelector(`[data-page="${page}"]`);
+  if (navEl) navEl.classList.add('active');
+
+  document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+  const pageEl = document.getElementById(`page-${page}`);
+  if (pageEl) pageEl.classList.add('active');
+
+  document.getElementById('pageTitle').textContent = pageTitles[page] || page;
+
+  // Close mobile sidebar
+  document.getElementById('sidebar').classList.remove('open');
+}
+
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', () => navigate(item.dataset.page));
+});
+
+
+/* =========================================================
+   MODALS
+   ========================================================= */
+
+function openModal(id) {
+  document.getElementById(id).classList.add('active');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('active');
+}
+
+document.getElementById('btnReport').addEventListener('click', () => openModal('modal-report'));
+document.getElementById('btnUseCase').addEventListener('click', () => openModal('modal-usecase'));
+
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) overlay.classList.remove('active');
+  });
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+  }
+});
+
+
+/* =========================================================
+   MOBILE SIDEBAR
+   ========================================================= */
+
+document.querySelector('.mobile-toggle').addEventListener('click', () => {
+  document.getElementById('sidebar').classList.toggle('open');
+});
+
+
+/* =========================================================
+   INIT
+   ========================================================= */
+
+renderTimeline();
+renderTools();
+renderTriage();
+renderPlaybooks();
+renderChampions();
+renderH2Readiness();
+</script>
+
+</body>
+</html>
