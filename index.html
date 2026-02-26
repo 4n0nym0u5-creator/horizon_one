@@ -1,0 +1,822 @@
+
+
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">
+      <div class="brand-icon">✦</div>
+      <div class="brand-text">
+        <h1>AI Operating Model</h1>
+        <span>APAC Region</span>
+      </div>
+    </div>
+    <div class="sidebar-subtitle">🪄 Horizon 1 — The Wand is in Their Hands</div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Overview</div>
+    <div class="nav-item active" data-page="dashboard">
+      <span class="nav-icon">◉</span> Dashboard
+    </div>
+    <div class="nav-item" data-page="timeline">
+      <span class="nav-icon">⏱</span> 12-Week Timeline
+      <span class="nav-badge badge-blue">W6</span>
+    </div>
+
+    <div class="nav-section-label">Wave 1 — Stop the Bleeding</div>
+    <div class="nav-item" data-page="aup">
+      <span class="nav-icon">🛡</span> Acceptable Use Policy
+    </div>
+    <div class="nav-item" data-page="tools">
+      <span class="nav-icon">⚙</span> Approved Tools
+      <span class="nav-badge badge-green">7</span>
+    </div>
+    <div class="nav-item" data-page="triage">
+      <span class="nav-icon">⚡</span> Use-Case Triage
+      <span class="nav-badge badge-amber">3</span>
+    </div>
+
+    <div class="nav-section-label">Wave 2 — Educate &amp; Enable</div>
+    <div class="nav-item" data-page="training">
+      <span class="nav-icon">🎓</span> AI Literacy
+    </div>
+    <div class="nav-item" data-page="playbooks">
+      <span class="nav-icon">📖</span> Quick-Start Playbooks
+      <span class="nav-badge badge-green">8</span>
+    </div>
+    <div class="nav-item" data-page="champions">
+      <span class="nav-icon">⭐</span> AI Champions
+      <span class="nav-badge badge-blue">18</span>
+    </div>
+
+    <div class="nav-section-label">Wave 3 — Embed &amp; Measure</div>
+    <div class="nav-item" data-page="metrics">
+      <span class="nav-icon">📊</span> Metrics &amp; Pulse
+    </div>
+    <div class="nav-item" data-page="bridge">
+      <span class="nav-icon">🌉</span> Bridge to Horizon 2
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="week-indicator">
+      <div class="week-num" id="currentWeek">6</div>
+      <div class="week-label">Current Week</div>
+    </div>
+    <div class="week-progress">
+      <div class="week-progress-fill" id="weekProgress" style="width: 50%"></div>
+    </div>
+  </div>
+</aside>
+
+
+<div class="main">
+  <div class="topbar">
+    <button class="mobile-toggle">☰</button>
+    <div class="topbar-title" id="pageTitle">Dashboard</div>
+    <div class="topbar-actions">
+      <button class="btn btn-ghost">📋 Report Incident</button>
+      <button class="btn btn-primary">+ New Use Case</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    
+    <div class="page active" id="page-dashboard">
+      <div class="callout">
+        <div class="callout-quote">"We gave 1,000 five-year-olds a magic wand. There's no taking it back — so we need to ensure we manage it safely and give education, training, safety nets so that we use it for good, not bad."</div>
+        <div class="callout-attr">— The problem this plan solves</div>
+      </div>
+
+      <div class="amnesty-banner">
+        <div class="amnesty-icon">🕊️</div>
+        <div class="amnesty-text">
+          <h3>Amnesty Period Active</h3>
+          <p>Report past AI incidents without disciplinary consequence. We want to learn, not punish. If you accidentally put client data into an AI tool, tell us so we can assess the risk and help.</p>
+        </div>
+        <div class="amnesty-days">
+          <div class="days-num" id="amnestyDays">42</div>
+          <div class="days-label">Days Remaining</div>
+        </div>
+      </div>
+
+      
+      <div class="grid-4" style="margin-bottom: 24px">
+        <div class="stat-card">
+          <div class="stat-icon" style="background: var(--accent-blue-dim)">🎓</div>
+          <div class="stat-value" style="color: var(--accent-blue)">67%</div>
+          <div class="stat-label">Training Completion</div>
+          <div class="stat-change change-up">↑ 12% this week</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background: var(--accent-green-dim)">✅</div>
+          <div class="stat-value" style="color: var(--accent-green)">23</div>
+          <div class="stat-label">Triaged Use Cases</div>
+          <div class="stat-change change-up">↑ 5 this week</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background: var(--accent-amber-dim)">🪄</div>
+          <div class="stat-value" style="color: var(--accent-amber)">412</div>
+          <div class="stat-label">Active AI Users</div>
+          <div class="stat-change change-up">↑ 38 this week</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background: var(--accent-red-dim)">🔒</div>
+          <div class="stat-value" style="color: var(--accent-red)">2</div>
+          <div class="stat-label">Shadow AI Incidents</div>
+          <div class="stat-change change-down">↓ from 11 at baseline</div>
+        </div>
+      </div>
+
+      
+      <div class="section-header">
+        <h2>Three Waves of Horizon 1</h2>
+        <p>Managing the reality of AI already being in everyone's hands — safety nets before strategy.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="wave-card wave-1">
+          <div class="wave-badge">✓ Wave 1 Complete</div>
+          <div class="wave-title">Stop the Bleeding</div>
+          <div class="wave-desc">Understand what's happening, set boundaries, deploy emergency controls. AUP published, tools register live, shadow AI baselined.</div>
+          <div class="wave-progress-bar"><div class="wave-progress-fill" style="width: 100%"></div></div>
+          <div class="wave-meta"><span>Weeks 1–3</span><span>100%</span></div>
+        </div>
+        <div class="wave-card wave-2">
+          <div class="wave-badge pulse">● Wave 2 In Progress</div>
+          <div class="wave-title">Educate &amp; Enable</div>
+          <div class="wave-desc">Make the right thing the easy thing. Training at three tiers, champions activated, playbooks shipping, managers enabled.</div>
+          <div class="wave-progress-bar"><div class="wave-progress-fill" style="width: 62%"></div></div>
+          <div class="wave-meta"><span>Weeks 4–8</span><span>62%</span></div>
+        </div>
+        <div class="wave-card wave-3">
+          <div class="wave-badge">○ Wave 3 Upcoming</div>
+          <div class="wave-title">Embed &amp; Measure</div>
+          <div class="wave-desc">From intervention to operating rhythm. Governance-lite cadence, metrics dashboard, pulse check, bridge to Horizon 2.</div>
+          <div class="wave-progress-bar"><div class="wave-progress-fill" style="width: 0%"></div></div>
+          <div class="wave-meta"><span>Weeks 9–12</span><span>0%</span></div>
+        </div>
+      </div>
+
+      
+      <div class="card" style="margin-top: 24px">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Recent Activity</div>
+            <div class="card-subtitle">What's happened across the APAC AI program</div>
+          </div>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Event</th>
+              <th>Market</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>26 Feb</td>
+              <td>Tier 2 Practitioner Workshop — Claims team</td>
+              <td>🇸🇬 Singapore</td>
+              <td><span class="status-badge status-active">Completed</span></td>
+            </tr>
+            <tr>
+              <td>25 Feb</td>
+              <td>New use case submitted: Regulatory doc summarization</td>
+              <td>🇭🇰 Hong Kong</td>
+              <td><span class="status-badge status-review">Under Review</span></td>
+            </tr>
+            <tr>
+              <td>24 Feb</td>
+              <td>Playbook #8 published: Claims Document Summarization</td>
+              <td>🌏 Regional</td>
+              <td><span class="status-badge status-active">Live</span></td>
+            </tr>
+            <tr>
+              <td>23 Feb</td>
+              <td>DLP alert: Internal spreadsheet detected in AI prompt</td>
+              <td>🇦🇺 Australia</td>
+              <td><span class="status-badge status-blocked">Investigated</span></td>
+            </tr>
+            <tr>
+              <td>21 Feb</td>
+              <td>AI Champion onboarding — 3 new champions Japan</td>
+              <td>🇯🇵 Japan</td>
+              <td><span class="status-badge status-approved">Activated</span></td>
+            </tr>
+            <tr>
+              <td>20 Feb</td>
+              <td>Manager enablement session — Underwriting leadership</td>
+              <td>🇸🇬 Singapore</td>
+              <td><span class="status-badge status-active">Completed</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    
+    <div class="page" id="page-timeline">
+      <div class="section-header">
+        <h2>12-Week Implementation Timeline</h2>
+        <p>Every week has specific actions, owners, and deliverables. Check tasks as they're completed to track real progress.</p>
+      </div>
+
+      <div class="timeline" id="timelineContainer">
+        
+      </div>
+    </div>
+
+    
+    <div class="page" id="page-aup">
+      <div class="section-header">
+        <h2>AI Acceptable Use Policy</h2>
+        <p>Five rules. One page. Every employee can read it in 5 minutes and understand immediately. This is not the 30-page governance framework — that comes with Horizon 2.</p>
+      </div>
+
+      <div class="aup-rules">
+        <div class="aup-rule">
+          <div class="aup-rule-icon" style="background: var(--accent-green-dim); color: var(--accent-green)">🟢</div>
+          <div>
+            <div class="aup-rule-title">Approved Tools Only</div>
+            <div class="aup-rule-text">These are the AI tools you can use for work — see the <strong>Approved Tools Register</strong>. Nothing else. If a tool isn't on the list, don't use it for work purposes until it's been assessed and approved. Consumer free-tier tools are never approved.</div>
+          </div>
+        </div>
+        <div class="aup-rule">
+          <div class="aup-rule-icon" style="background: var(--accent-red-dim); color: var(--accent-red)">🔴</div>
+          <div>
+            <div class="aup-rule-title">Never Put This In</div>
+            <div class="aup-rule-text">Never paste <strong>client names, policy numbers, claims data, financial data, passwords, personal data, medical information</strong> or anything marked <strong>Confidential or Restricted</strong> into any AI tool — including approved ones unless specifically cleared for that data classification. When in doubt, leave it out.</div>
+          </div>
+        </div>
+        <div class="aup-rule">
+          <div class="aup-rule-icon" style="background: var(--accent-amber-dim); color: var(--accent-amber)">👁</div>
+          <div>
+            <div class="aup-rule-title">Always Review — You Own the Output</div>
+            <div class="aup-rule-text">AI makes things up. Confidently. Convincingly. You <strong>must read, check, and own</strong> every AI output before it goes anywhere — into a document, an email, a code commit, a report. If your name is on it, you're accountable. Not the AI.</div>
+          </div>
+        </div>
+        <div class="aup-rule">
+          <div class="aup-rule-icon" style="background: var(--accent-purple-dim); color: var(--accent-purple)">🏷</div>
+          <div>
+            <div class="aup-rule-title">Label It</div>
+            <div class="aup-rule-text">If AI helped create it, say so. <strong>"Drafted with AI assistance"</strong> on documents. <code style="background:rgba(255,255,255,0.06);padding:2px 6px;border-radius:3px;font-size:12px">ai-assisted=true</code> on code commits. This isn't about blame — it's about transparency and helping us track where AI is adding value.</div>
+          </div>
+        </div>
+        <div class="aup-rule">
+          <div class="aup-rule-icon" style="background: var(--accent-cyan-dim); color: var(--accent-cyan)">🆘</div>
+          <div>
+            <div class="aup-rule-title">Ask If Unsure</div>
+            <div class="aup-rule-text">Not sure if you should use AI for something? <strong>Ask your manager or your AI Champion.</strong> Post in <code style="background:rgba(255,255,255,0.06);padding:2px 6px;border-radius:3px;font-size:12px">#ai-help</code>. Email <code style="background:rgba(255,255,255,0.06);padding:2px 6px;border-radius:3px;font-size:12px">ai-help@company.com</code>. No one gets in trouble for asking. Ever. The only wrong move is using AI for something sensitive without checking first.</div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="card" style="margin-top: 28px">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Manager Quick-Decision Tree</div>
+            <div class="card-subtitle">When someone on your team asks "Can I use AI for this?"</div>
+          </div>
+        </div>
+        <div class="decision-tree">
+          <div class="decision-node decision-question">📋 Is the data Public or Internal only?</div>
+          <div class="decision-branch">
+            <div>
+              <div class="decision-branch-label label-yes">✓ YES</div>
+              <div class="decision-arrow">↓</div>
+              <div class="decision-node decision-question">🔧 Is the tool on the Approved list?</div>
+              <div class="decision-branch">
+                <div>
+                  <div class="decision-branch-label label-yes">✓ YES</div>
+                  <div class="decision-arrow">↓</div>
+                  <div class="decision-node decision-question">👁 Will a human review the output before use?</div>
+                  <div class="decision-branch">
+                    <div>
+                      <div class="decision-branch-label label-yes">✓ YES</div>
+                      <div class="decision-arrow">↓</div>
+                      <div class="decision-node decision-yes">✅ Go ahead</div>
+                    </div>
+                    <div>
+                      <div class="decision-branch-label label-no">✗ NO</div>
+                      <div class="decision-arrow">↓</div>
+                      <div class="decision-node decision-warn">⚠️ Must review before using</div>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <div class="decision-branch-label label-no">✗ NO</div>
+                  <div class="decision-arrow">↓</div>
+                  <div class="decision-node decision-no">🔴 Use an approved tool instead</div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="decision-branch-label label-no">✗ NO — Confidential / Restricted</div>
+              <div class="decision-arrow">↓</div>
+              <div class="decision-node decision-no">🔴 Do not use external AI.<br>Speak to AI Champion about internal options.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="page" id="page-tools">
+      <div class="section-header">
+        <h2>Approved AI Tools Register</h2>
+        <p>Version 0 — a simple, published list. Which tools are approved, under review, or prohibited. Updated as assessments complete.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title" style="color: var(--accent-green)">✅ Approved — Use for work within AUP rules</div>
+        </div>
+        <div class="tools-grid" id="approvedTools">
+          
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title" style="color: var(--accent-amber)">🟡 Under Review — Do not use until moved to Approved</div>
+        </div>
+        <div class="tools-grid" id="reviewTools"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title" style="color: var(--accent-red)">🔴 Prohibited — Never use for work</div>
+        </div>
+        <div class="tools-grid" id="blockedTools"></div>
+      </div>
+
+      <div class="card" style="border-left: 3px solid var(--accent-blue);">
+        <div class="card-title" style="margin-bottom: 8px">Vendor Assessment Criteria</div>
+        <div style="font-size:13px;color:var(--text-secondary);line-height:1.8">
+          For each tool, we verify: <strong>Enterprise DPA in place</strong> ✓ <strong>Vendor does NOT train on our data</strong> ✓ <strong>Data residency compliance per APAC market</strong> ✓ <strong>Alignment with Group vendor agreements</strong> ✓ <strong>SOC 2 / ISO 27001 certification</strong> ✓
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="page" id="page-triage">
+      <div class="section-header">
+        <h2>Use-Case Triage</h2>
+        <p>When someone says "I want to use AI for X" — this is the system. 80% of use cases get a GREEN or AMBER answer within 48 hours. Speed is a safety feature.</p>
+      </div>
+
+      <div class="triage-container">
+        <div class="triage-column triage-green">
+          <div class="triage-header">
+            <div class="triage-dot"></div>
+            <h3>GREEN — Go</h3>
+            <span class="triage-count" id="greenCount">14</span>
+          </div>
+          <div class="triage-body" id="greenItems">
+            
+          </div>
+        </div>
+        <div class="triage-column triage-amber">
+          <div class="triage-header">
+            <div class="triage-dot"></div>
+            <h3>AMBER — Review</h3>
+            <span class="triage-count" id="amberCount">6</span>
+          </div>
+          <div class="triage-body" id="amberItems"></div>
+        </div>
+        <div class="triage-column triage-red">
+          <div class="triage-header">
+            <div class="triage-dot"></div>
+            <h3>RED — Horizon 2</h3>
+            <span class="triage-count" id="redCount">3</span>
+          </div>
+          <div class="triage-body" id="redItems"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 24px; border-left: 3px solid var(--accent-cyan)">
+        <div class="card-title" style="margin-bottom: 12px">How Triage Works</div>
+        <div style="font-size:13px;color:var(--text-secondary);line-height:1.9">
+          <strong>Step 1:</strong> Champion Conversation (same day) — What's the use case? What data? Who sees the output?<br>
+          <strong>Step 2:</strong> Quick Classification (same day) — GREEN (go), AMBER (48hr review), RED (hold for Horizon 2)<br>
+          <strong>Step 3:</strong> Enable or Park — GREEN gets a playbook. AMBER gets controls added. RED feeds the H2 backlog.
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="page" id="page-training">
+      <div class="section-header">
+        <h2>AI Literacy Program</h2>
+        <p>Not a training program. A survival kit. Three tiers, deployed fast, designed for a workforce that's already using AI.</p>
+      </div>
+
+      <div class="training-tier">
+        <div class="training-tier-header">
+          <div>
+            <span class="training-tier-badge" style="background:var(--accent-blue-dim);color:var(--accent-blue)">Tier 1 — Foundation</span>
+            <div style="font-size:13px;color:var(--text-secondary);margin-top:8px">Everyone. Mandatory. 60 minutes. What AI is, what it isn't, how to stay safe.</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:28px;font-weight:800;color:var(--accent-blue)">67%</div>
+            <div style="font-size:11px;color:var(--text-muted)">811 / 1,210 staff</div>
+          </div>
+        </div>
+        <div class="metric-bar" style="height:10px"><div class="metric-bar-fill" style="width:67%;background:var(--accent-blue)"></div></div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px">
+          <div><div style="font-size:11px;color:var(--text-muted)">🇸🇬 Singapore</div><div class="metric-bar" style="margin-top:4px"><div class="metric-bar-fill" style="width:82%;background:var(--accent-green)"></div></div><div style="font-size:11px;color:var(--text-muted);margin-top:2px">82%</div></div>
+          <div><div style="font-size:11px;color:var(--text-muted)">🇦🇺 Australia</div><div class="metric-bar" style="margin-top:4px"><div class="metric-bar-fill" style="width:71%;background:var(--accent-blue)"></div></div><div style="font-size:11px;color:var(--text-muted);margin-top:2px">71%</div></div>
+          <div><div style="font-size:11px;color:var(--text-muted)">🇭🇰 Hong Kong</div><div class="metric-bar" style="margin-top:4px"><div class="metric-bar-fill" style="width:63%;background:var(--accent-amber)"></div></div><div style="font-size:11px;color:var(--text-muted);margin-top:2px">63%</div></div>
+          <div><div style="font-size:11px;color:var(--text-muted)">🇯🇵 Japan</div><div class="metric-bar" style="margin-top:4px"><div class="metric-bar-fill" style="width:48%;background:var(--accent-amber)"></div></div><div style="font-size:11px;color:var(--text-muted);margin-top:2px">48%</div></div>
+        </div>
+      </div>
+
+      <div class="training-tier">
+        <div class="training-tier-header">
+          <div>
+            <span class="training-tier-badge" style="background:var(--accent-purple-dim);color:var(--accent-purple)">Tier 2 — Practitioner</span>
+            <div style="font-size:13px;color:var(--text-secondary);margin-top:8px">Regular AI users. Opt-in. 2-hour hands-on workshop. Prompting, review checklists, function-specific breakouts.</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:28px;font-weight:800;color:var(--accent-purple)">34%</div>
+            <div style="font-size:11px;color:var(--text-muted)">142 / 420 target</div>
+          </div>
+        </div>
+        <div class="metric-bar" style="height:10px"><div class="metric-bar-fill" style="width:34%;background:var(--accent-purple)"></div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <span class="status-badge status-active">Claims — 2 sessions done</span>
+          <span class="status-badge status-active">Technology — 3 sessions done</span>
+          <span class="status-badge status-review">Underwriting — next week</span>
+          <span class="status-badge status-review">Finance — scheduled W7</span>
+          <span class="status-badge" style="background:rgba(255,255,255,0.04);color:var(--text-muted)">HR — W8</span>
+          <span class="status-badge" style="background:rgba(255,255,255,0.04);color:var(--text-muted)">Compliance — W8</span>
+        </div>
+      </div>
+
+      <div class="training-tier">
+        <div class="training-tier-header">
+          <div>
+            <span class="training-tier-badge" style="background:var(--accent-cyan-dim);color:var(--accent-cyan)">Tier 3 — Builder</span>
+            <div style="font-size:13px;color:var(--text-secondary);margin-top:8px">Technical staff. 4-hour deep dive. AI-assisted coding, security, review standards, API usage.</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:28px;font-weight:800;color:var(--accent-cyan)">58%</div>
+            <div style="font-size:11px;color:var(--text-muted)">47 / 81 engineers</div>
+          </div>
+        </div>
+        <div class="metric-bar" style="height:10px"><div class="metric-bar-fill" style="width:58%;background:var(--accent-cyan)"></div></div>
+      </div>
+
+      <div class="card" style="margin-top:8px">
+        <div class="card-header">
+          <div class="card-title">Tier 1 Curriculum — 60 Minutes</div>
+        </div>
+        <table class="data-table">
+          <thead><tr><th>Module</th><th>Duration</th><th>Key Message</th></tr></thead>
+          <tbody>
+            <tr><td><strong>What AI Actually Is</strong></td><td>5 min</td><td>Language models predict the next word. They don't "know" or "think."</td></tr>
+            <tr><td><strong>What AI Is Good At</strong></td><td>10 min</td><td>Drafting, summarizing, brainstorming, coding, data analysis, translation</td></tr>
+            <tr><td><strong>What AI Is Bad At</strong></td><td>10 min</td><td>Facts, math, recent events, legal accuracy, nuance, consistency</td></tr>
+            <tr><td><strong>How to Spot AI Mistakes</strong></td><td>10 min</td><td>Hallucinations, confident wrongness, fabricated citations, plausible nonsense</td></tr>
+            <tr><td><strong>Our 5 Rules</strong></td><td>10 min</td><td>The AUP — approved tools, what never goes in, labeling, asking for help</td></tr>
+            <tr><td><strong>Live Demo</strong></td><td>10 min</td><td>AI being useful — then AI confidently making something up</td></tr>
+            <tr><td><strong>Q&amp;A</strong></td><td>5 min</td><td>Open questions, no question is too basic</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    
+    <div class="page" id="page-playbooks">
+      <div class="section-header">
+        <h2>Quick-Start Playbooks</h2>
+        <p>Each playbook is 1–2 pages: when to use it, prompt template, data boundaries, review checklist, failure modes. Ship fast, refine later.</p>
+      </div>
+
+      <div class="grid-4" id="playbookGrid">
+        
+      </div>
+    </div>
+
+    
+    <div class="page" id="page-champions">
+      <div class="section-header">
+        <h2>AI Champions Network</h2>
+        <p>The force multiplier. They turn a central team of 3 into an embedded network of 18+ across APAC. Not a 6-month recruitment — these are the people already enthusiastic and competent.</p>
+      </div>
+
+      <div class="grid-4" style="margin-bottom: 24px">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--accent-blue-dim)">⭐</div>
+          <div class="stat-value" style="color:var(--accent-blue)">18</div>
+          <div class="stat-label">Active Champions</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--accent-green-dim)">🌏</div>
+          <div class="stat-value" style="color:var(--accent-green)">4</div>
+          <div class="stat-label">Markets Covered</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--accent-purple-dim)">💬</div>
+          <div class="stat-value" style="color:var(--accent-purple)">156</div>
+          <div class="stat-label">Queries Handled</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--accent-amber-dim)">⏰</div>
+          <div class="stat-value" style="color:var(--accent-amber)">2.5h</div>
+          <div class="stat-label">Avg Weekly Commitment</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Champion Network by Market &amp; Function</div>
+        </div>
+        <div class="grid-4" id="championGrid">
+          
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px; border-left: 3px solid var(--accent-purple)">
+        <div class="card-title" style="margin-bottom:12px">Champion Role — What's Expected</div>
+        <div style="font-size:13px;color:var(--text-secondary);line-height:1.9">
+          <strong>Time:</strong> 2–3 hours/week (10–15% of your time)<br>
+          <strong>First point of contact</strong> for AI questions in your team<br>
+          <strong>Identify</strong> good use cases and flag risks early<br>
+          <strong>Feed insights</strong> back to the AI Program Lead<br>
+          <strong>Attend</strong> fortnightly Champion Sync (45 min)<br>
+          <strong>Recognition:</strong> Visible executive sponsorship, named on intranet, part of your performance narrative
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="page" id="page-metrics">
+      <div class="section-header">
+        <h2>Metrics &amp; Pulse</h2>
+        <p>Show leadership what's happening. Track trends, not perfection. A declining shadow AI number matters more than a training completion percentage.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div class="card-title">Adoption &amp; Engagement</div></div>
+          <div class="metric-bar-group">
+            <div class="metric-bar-label"><span>Foundation Training Completion</span><span>67% — Target ≥80%</span></div>
+            <div class="metric-bar"><div class="metric-bar-fill" style="width:67%;background:var(--accent-blue)"></div></div>
+          </div>
+          <div class="metric-bar-group">
+            <div class="metric-bar-label"><span>Active Monthly AI Users</span><span>412 / 1,210 (34%)</span></div>
+            <div class="metric-bar"><div class="metric-bar-fill" style="width:34%;background:var(--accent-purple)"></div></div>
+          </div>
+          <div class="metric-bar-group">
+            <div class="metric-bar-label"><span>Playbooks Published</span><span>8 / 10 target</span></div>
+            <div class="metric-bar"><div class="metric-bar-fill" style="width:80%;background:var(--accent-green)"></div></div>
+          </div>
+          <div class="metric-bar-group">
+            <div class="metric-bar-label"><span>Champions Active</span><span>18 / 20 target</span></div>
+            <div class="metric-bar"><div class="metric-bar-fill" style="width:90%;background:var(--accent-cyan)"></div></div>
+          </div>
+          <div class="metric-bar-group">
+            <div class="metric-bar-label"><span>Manager Enablement Sessions</span><span>6 / 12 sessions</span></div>
+            <div class="metric-bar"><div class="metric-bar-fill" style="width:50%;background:var(--accent-amber)"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-title">Risk &amp; Governance</div></div>
+          <div class="metric-bar-group">
+            <div class="metric-bar-label"><span>Shadow AI Incidents (this week)</span><span>2 ↓ from 11 baseline</span></div>
+            <div class="metric-bar"><div class="metric-bar-fill" style="width:18%;background:var(--accent-red)"></div></div>
+          </div>
+          <div class="metric-bar-group">
+            <div class="metric-bar-label"><span>AUP Awareness (self-reported)</span><span>78%</span></div>
+            <div class="metric-bar"><div class="metric-bar-fill" style="width:78%;background:var(--accent-green)"></div></div>
+          </div>
+          <div class="metric-bar-group">
+            <div class="metric-bar-label"><span>DLP Alerts Triggered</span><span>7 this month ↓ from 23</span></div>
+            <div class="metric-bar"><div class="metric-bar-fill" style="width:30%;background:var(--accent-amber)"></div></div>
+          </div>
+          <div class="metric-bar-group">
+            <div class="metric-bar-label"><span>Use Cases Triaged &lt; 48hrs</span><span>87% (20/23)</span></div>
+            <div class="metric-bar"><div class="metric-bar-fill" style="width:87%;background:var(--accent-green)"></div></div>
+          </div>
+          <div class="metric-bar-group">
+            <div class="metric-bar-label"><span>#ai-help Channel Queries</span><span>89 this month</span></div>
+            <div class="metric-bar"><div class="metric-bar-fill" style="width:74%;background:var(--accent-blue)"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Week 10 Pulse Survey Preview</div>
+            <div class="card-subtitle">5 questions, compared against Week 1 baseline — scheduled for Week 10</div>
+          </div>
+          <span class="status-badge" style="background:rgba(255,255,255,0.04);color:var(--text-muted)">Upcoming W10</span>
+        </div>
+        <table class="data-table">
+          <thead><tr><th>Question</th><th>W1 Baseline</th><th>W10 Target</th></tr></thead>
+          <tbody>
+            <tr><td>Do you know the AI Acceptable Use Policy?</td><td>12% Yes</td><td>≥85% Yes</td></tr>
+            <tr><td>Do you feel confident using AI tools at work? (1–5)</td><td>2.3 avg</td><td>≥3.5 avg</td></tr>
+            <tr><td>Do you know who your AI Champion is?</td><td>4% Yes</td><td>≥60% Yes</td></tr>
+            <tr><td>Have you found a way AI saves you time?</td><td>31% Yes</td><td>≥55% Yes</td></tr>
+            <tr><td>Biggest remaining concern?</td><td>"Will I lose my job?"</td><td>Shift to skill-based concerns</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    
+    <div class="page" id="page-bridge">
+      <div class="section-header">
+        <h2>Bridge to Horizon 2</h2>
+        <p>Horizon 1 isn't a replacement for Horizon 2 — it's the prerequisite. Everything built here feeds directly into the 18-month enterprise transformation. You can't build the cathedral if the village is on fire.</p>
+      </div>
+
+      <div class="card" style="margin-bottom: 24px">
+        <div class="card-header"><div class="card-title">How Horizon 1 Outputs Become Horizon 2 Inputs</div></div>
+        <table class="data-table">
+          <thead><tr><th>Horizon 1 Output</th><th>→</th><th>Horizon 2 Input</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Shadow AI Reality Report</td><td style="text-align:center;color:var(--accent-blue)">→</td><td>Risk Taxonomy &amp; Platform Requirements</td><td><span class="status-badge status-active">Complete</span></td></tr>
+            <tr><td>1-Page AUP</td><td style="text-align:center;color:var(--accent-blue)">→</td><td>Full Governance Framework (30+ pages)</td><td><span class="status-badge status-review">Evolving</span></td></tr>
+            <tr><td>Approved Tools Register v0</td><td style="text-align:center;color:var(--accent-blue)">→</td><td>Formal AI Vendor Register + Full Assessments</td><td><span class="status-badge status-review">In Progress</span></td></tr>
+            <tr><td>AI Champions Network</td><td style="text-align:center;color:var(--accent-blue)">→</td><td>Permanent CoE Hub-and-Spoke Model</td><td><span class="status-badge status-active">Active</span></td></tr>
+            <tr><td>3-Tier Training Kit</td><td style="text-align:center;color:var(--accent-blue)">→</td><td>Full AI Literacy Curriculum + Competency Framework</td><td><span class="status-badge status-review">Evolving</span></td></tr>
+            <tr><td>10 Quick-Start Playbooks</td><td style="text-align:center;color:var(--accent-blue)">→</td><td>32+ Playbook Repository</td><td><span class="status-badge status-review">Building</span></td></tr>
+            <tr><td>GREEN/AMBER/RED Triage</td><td style="text-align:center;color:var(--accent-blue)">→</td><td>4-Tier Governance Classification</td><td><span class="status-badge" style="background:rgba(255,255,255,0.04);color:var(--text-muted)">Planned</span></td></tr>
+            <tr><td>Governance-Lite Cadence</td><td style="text-align:center;color:var(--accent-blue)">→</td><td>Formal AI Steering Committee</td><td><span class="status-badge" style="background:rgba(255,255,255,0.04);color:var(--text-muted)">Planned</span></td></tr>
+            <tr><td>Usage Metrics &amp; Pulse</td><td style="text-align:center;color:var(--accent-blue)">→</td><td>AI Maturity Baseline Assessment</td><td><span class="status-badge status-review">Collecting</span></td></tr>
+            <tr><td>H1 Outcomes Report</td><td style="text-align:center;color:var(--accent-blue)">→</td><td>Evidence Base for Global Engagement</td><td><span class="status-badge" style="background:rgba(255,255,255,0.04);color:var(--text-muted)">Week 12</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:16px">Horizon 1 Mindset</div>
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.9">
+            ⚡ Deploy safety nets now, refine as you learn<br>
+            📄 5 artifacts everyone actually reads<br>
+            🏃 12-week sprint to manage reality<br>
+            🔄 Usage is happening — governance catches up<br>
+            🛡 Protect people and data first<br>
+            💬 An approved tools list and a Slack channel<br>
+            📞 A weekly 30-minute triage call
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title" style="margin-bottom:16px">Horizon 2 Mindset</div>
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.9">
+            🏗 Build the full framework, then scale<br>
+            📚 75+ governance artifacts<br>
+            📅 18-month phased enterprise rollout<br>
+            🏛 Governance before new usage<br>
+            🌏 Global positioning strategy<br>
+            📐 Architecture design documents<br>
+            🪑 Formal Steering Committee charter
+          </div>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top: 24px; border-left-color: var(--accent-purple)">
+        <div class="callout-quote">Both horizons are necessary. Horizon 1 isn't a replacement for Horizon 2 — it's the prerequisite. You can't build the cathedral if the village is on fire.</div>
+        <div class="callout-attr">Horizon 1 complete by Week 12 → Horizon 2 begins with real data, real adoption patterns, trained champions, and leadership confidence that the team can execute.</div>
+      </div>
+
+      <div class="card" style="margin-top: 20px">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Horizon 2 Readiness Checklist</div>
+            <div class="card-subtitle">What must be true before we start Horizon 2 — the 18-month enterprise plan</div>
+          </div>
+        </div>
+        <div id="h2Readiness">
+          
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<div class="modal-overlay" id="modal-report">
+  <div class="modal">
+    <h3>🕊️ Report an AI Incident</h3>
+    <p>This is a no-blame channel during the amnesty period. We want to learn, not punish. Help us understand what's happening so we can protect everyone.</p>
+    <div class="form-group">
+      <label>What happened?</label>
+      <select class="form-select">
+        <option>Select incident type...</option>
+        <option>Sensitive data pasted into AI tool</option>
+        <option>AI output used without review</option>
+        <option>Unapproved AI tool used for work</option>
+        <option>AI-generated content sent to client/external</option>
+        <option>AI produced incorrect/harmful output</option>
+        <option>Other concern</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <textarea class="form-textarea" placeholder="Tell us what happened. Be as specific as helpful — this is confidential."></textarea>
+    </div>
+    <div class="form-group">
+      <label>Which AI tool was involved?</label>
+      <input class="form-input" placeholder="e.g., ChatGPT, Claude, Copilot, other...">
+    </div>
+    <div class="form-group">
+      <label>Market</label>
+      <select class="form-select">
+        <option>Select market...</option>
+        <option>🇸🇬 Singapore</option>
+        <option>🇦🇺 Australia</option>
+        <option>🇭🇰 Hong Kong</option>
+        <option>🇯🇵 Japan</option>
+        <option>🇮🇳 India</option>
+        <option>🇲🇾 Malaysia</option>
+        <option>🇹🇭 Thailand</option>
+        <option>🇰🇷 South Korea</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost">Cancel</button>
+      <button class="btn btn-primary">Submit Report</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal-overlay" id="modal-usecase">
+  <div class="modal">
+    <h3>⚡ Submit a Use Case for Triage</h3>
+    <p>Want to use AI for something? Tell us about it and we'll triage it — most cases get an answer within 48 hours.</p>
+    <div class="form-group">
+      <label>What do you want to use AI for?</label>
+      <textarea class="form-textarea" placeholder="Describe the task or workflow you want AI to help with..."></textarea>
+    </div>
+    <div class="form-group">
+      <label>What data would be involved?</label>
+      <select class="form-select">
+        <option>Select data classification...</option>
+        <option>Public information only</option>
+        <option>Internal data (no client/personal data)</option>
+        <option>Client data involved</option>
+        <option>Financial/regulatory data</option>
+        <option>Personal/sensitive data</option>
+        <option>Not sure</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Who would see the output?</label>
+      <select class="form-select">
+        <option>Select audience...</option>
+        <option>Just me (personal productivity)</option>
+        <option>My team (internal use)</option>
+        <option>Other internal teams</option>
+        <option>External — clients or partners</option>
+        <option>External — regulators</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Business Function</label>
+      <select class="form-select">
+        <option>Select function...</option>
+        <option>Technology</option>
+        <option>Underwriting</option>
+        <option>Claims</option>
+        <option>Finance / Actuarial</option>
+        <option>HR / People</option>
+        <option>Compliance / Legal</option>
+        <option>Operations</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Market</label>
+      <select class="form-select">
+        <option>Select market...</option>
+        <option>🌏 Regional / All markets</option>
+        <option>🇸🇬 Singapore</option>
+        <option>🇦🇺 Australia</option>
+        <option>🇭🇰 Hong Kong</option>
+        <option>🇯🇵 Japan</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost">Cancel</button>
+      <button class="btn btn-primary">Submit for Triage</button>
+    </div>
+  </div>
+</div>
+
+
+
